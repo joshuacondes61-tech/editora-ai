@@ -23,6 +23,59 @@ input,textarea,select{background:#0b1320;color:#f3f6ff;border:1px solid #30415a;
 #empty{text-align:center;color:#cbd4e6;line-height:2}#empty:first-line{font-size:26px;color:#aa9fff}
 @media(max-width:1100px){.layout{grid-template-columns:225px minmax(300px,1fr);grid-template-rows:minmax(420px,1fr) auto auto}.left{grid-row:1/3}.right{grid-column:2;grid-row:3}.timeline{grid-column:2;grid-row:2}}
 @media(max-width:720px){.top{height:58px;padding:0 10px}.top .actions{gap:5px}.top .actions button{padding:7px 8px;font-size:9px}.layout{display:flex;flex-direction:column;padding:7px;gap:8px}.left,.right,.center,.timeline{width:100%;min-height:unset}.center{min-height:420px;order:1}.left{order:2}.timeline{order:3;min-height:220px}.right{order:4}.stage{min-height:205px;padding:7px}.panel,.center{padding:12px}}
+
+/* EDITORA AI workspace overhaul */
+:root{--bg:#080b13;--panel:#101827;--panel-hi:#17243a;--line:#263751;--muted:#91a2bd;--text:#f4f7ff;--violet:#8d7cff;--mint:#49dfc6;--shadow:0 12px 32px #0007}
+*{box-sizing:border-box}
+html,body{height:100%;overflow:hidden}
+body{background:radial-gradient(ellipse at 50% -25%,#243052 0%,#0a101c 48%,#070a11 100%);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text)}
+.top{height:58px;padding:0 18px;background:rgba(9,15,27,.96);border-bottom:1px solid #2a3850;box-shadow:0 5px 22px #0005;backdrop-filter:blur(18px)}
+b.logo{font-size:19px;letter-spacing:2.8px;background:linear-gradient(90deg,#fff 0%,#c9c3ff 55%,#8e7cff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.top:after{content:"AI VIDEO WORKSPACE";font-size:9px;font-weight:800;letter-spacing:2px;color:#7788a5;position:absolute;left:50%;transform:translateX(-50%)}
+.top .actions{gap:7px}
+.top button{padding:8px 13px;border-radius:8px;font-size:11px}
+.layout{height:calc(100dvh - 58px);min-height:0;max-width:none;margin:0;padding:10px;gap:9px;grid-template-columns:248px minmax(360px,1fr) 260px;grid-template-rows:minmax(230px,1fr) 205px;overflow:hidden}
+.panel,.center{border:1px solid #293a54;border-radius:11px;background:linear-gradient(155deg,rgba(20,31,49,.98),rgba(11,18,30,.98));box-shadow:var(--shadow);padding:13px;min-height:0}
+.panel{overflow-y:auto;scrollbar-width:thin;scrollbar-color:#3c4e6b transparent}
+.left{grid-row:1/3}.center{gap:9px;padding:12px}.right{grid-column:3}.timeline{grid-column:2/4;grid-row:2;padding:11px 14px;overflow:hidden}
+.heading{font-size:10px;letter-spacing:1.7px;color:#c4cde0;font-weight:850;margin:2px 0 9px}
+.muted{color:#93a4c0;font-size:10px;line-height:1.45}
+button{background:linear-gradient(180deg,#202f49,#17243a);color:#eaf0ff;border:1px solid #3b506f;border-radius:7px;padding:8px 11px;font:650 11px Inter,system-ui,sans-serif;box-shadow:inset 0 1px #ffffff0c;transition:.16s}
+button:hover{background:linear-gradient(180deg,#304563,#223550);border-color:#7388ad;transform:translateY(-1px)}
+button.primary{background:linear-gradient(115deg,#8b68ff,#6458e8 65%,#4e76e8);border:1px solid #a89aff;color:white;box-shadow:0 5px 18px #7865ff55,inset 0 1px #ffffff44}
+button.primary:hover{filter:brightness(1.13)}
+input,textarea,select{background:#0a1220;color:#f4f6ff;border:1px solid #334966;border-radius:7px;padding:8px 9px;font:11px Inter,system-ui,sans-serif}
+input:focus,textarea:focus,select:focus{outline:2px solid #8d7cff55;border-color:#9c8eff}
+.drop{padding:17px 10px;border:1px dashed #62799f;border-radius:10px;background:linear-gradient(145deg,#1d2c47,#131e31);box-shadow:inset 0 0 28px #8271ff0a}
+.drop:hover{border-color:#b0a5ff;background:linear-gradient(145deg,#29395b,#19263e)}
+.drop b{font-size:12px;color:#f6f4ff}.drop .muted{font-size:10px}
+.left>.actions{gap:6px!important;margin:8px 0 12px!important}.left>.actions button{flex:1}
+.asset{background:#17263b;border:1px solid #2c405d;border-radius:7px;padding:7px 8px;margin-top:6px}
+.asset span{font-size:10px}.asset button{padding:5px 8px}
+.ai{border:1px solid #4c4385;border-radius:10px;background:radial-gradient(ellipse at 100% 0%,#3a3268 0%,#201e3b 48%,#151d30 100%);padding:11px;margin:8px 0}
+.ai b{font-size:11px;color:#e6e1ff}.ai textarea{min-height:58px}.ai input{height:33px}
+.status{font-size:10px;color:#74e6c5}
+.stage{min-height:0;flex:1;padding:8px;border-radius:9px;background:radial-gradient(ellipse at 50% 45%,#2a3c59,#111d2e 60%,#0a111d);border:1px solid #334762;box-shadow:inset 0 0 45px #0005}
+.stagein{width:100%;height:100%;max-height:100%;aspect-ratio:16/9;border-radius:5px;border:1px solid #4b5e7d;background:linear-gradient(145deg,#050912,#080d17);box-shadow:0 10px 30px #0009;transition:aspect-ratio .2s}
+.stagein video,.stagein img{object-fit:contain}
+#empty{color:#dbe2f5;font-size:12px;line-height:2.1}
+#empty:first-line{font-size:34px;color:#a99aff;text-shadow:0 0 25px #8d7cff88}
+.center .actions{gap:6px}.center .actions button{min-width:44px}.center .actions #play{min-width:82px}
+.center .actions #clock,.center .actions #total{font-size:10px;color:#aab8d1;font-variant-numeric:tabular-nums}
+.right .heading:not(:first-child){margin-top:17px;padding-top:11px;border-top:1px solid #273850}
+.right label{font-size:10px;color:#aebbd0;margin:8px 0 4px}.right .actions{display:flex;gap:5px}.right .actions button{flex:1;padding:8px 6px}
+.right p{padding:9px;background:#0b1422;border:1px solid #263951;border-radius:7px}
+.timeline{background:linear-gradient(180deg,#141f31,#0d1523)}
+.timeline .heading{font-size:10px;margin-bottom:8px}
+.timeline>.muted{font-size:9px;letter-spacing:1.1px;font-weight:850;color:#8395b2}
+.lane{height:37px;margin:4px 0 7px;border-radius:6px;border:1px solid #30445f;background:repeating-linear-gradient(90deg,#111c2d 0,#111c2d 54px,#293b55 55px);scrollbar-width:thin}
+.clip{top:2px;bottom:2px;border-radius:5px;font-size:10px;padding:5px 8px;box-shadow:0 2px 8px #0006}
+.clip:not(.audio):not(.text){background:linear-gradient(100deg,#6756d9,#367fc2);border-color:#a99cff88}
+.clip.audio{background:linear-gradient(100deg,#087d77,#23ad9c);border-color:#73ead188}
+.clip.text{background:linear-gradient(100deg,#a75c24,#d8943d);border-color:#ffd18b88}
+.clip.sel{outline:2px solid #fff;outline-offset:0;box-shadow:0 0 0 3px #8d7cff55,0 3px 12px #0008}
+@media(max-width:1050px){.layout{grid-template-columns:210px minmax(300px,1fr) 225px;grid-template-rows:minmax(220px,1fr) 190px;padding:7px;gap:7px}.panel,.center{padding:10px}}
+@media(max-width:760px){html,body{height:auto;overflow:auto}.top{position:sticky;top:0}.top:after{display:none}.layout{height:auto;min-height:calc(100dvh - 58px);display:flex;flex-direction:column;overflow:visible}.center{order:1;min-height:430px}.timeline{order:2;min-height:195px}.left{order:3;min-height:300px}.right{order:4;min-height:250px}.stage{min-height:240px}.stagein{height:auto;aspect-ratio:16/9}.top .actions button{padding:7px 8px;font-size:10px}}
 </style></head><body><header class="top"><b class="logo">EDITORA <em>AI</em></b><div class="actions"><button id="loadProject">↗ Open</button><input id="projectFile" type="file" accept=".json,application/json" hidden><button id="save">↓ Save</button><button id="export" class="primary">✦ Export video</button></div></header><main class="layout">
 <aside class="panel left"><div class="heading">▦ &nbsp; MEDIA LIBRARY</div><label class="drop" for="files">＋<br><b>Import video, audio or images</b><br><span class="muted">Choose files from your device</span><input id="files" type="file" accept="video/*,audio/*,image/*" multiple></label><div class="actions" style="margin:10px 0"><button id="addText">＋ Text overlay</button><button onclick="document.getElementById('files').click()">＋ Audio/media</button></div><div id="assets"></div><div class="heading" style="margin-top:20px">✦ &nbsp; AI VIDEO STUDIO</div><div class="ai"><b>✦ Text to video</b><p class="muted">Connect a compatible generation API.</p><textarea id="prompt" placeholder="Describe your video scene..."></textarea><input id="endpoint" placeholder="Provider API endpoint" style="width:100%;margin-top:7px"><input id="key" type="password" placeholder="API key" style="width:100%;margin-top:7px"><button id="genText" class="primary" style="margin-top:8px">Generate video</button><div id="textStatus" class="status">Provider not configured.</div></div><div class="ai"><b>▧ Image to video</b><input id="motion" placeholder="Describe image motion..." style="width:100%;margin:8px 0"><button id="genImage">Animate selected image</button><div id="imageStatus" class="status">Select an image clip.</div></div><p class="muted">AI generation requires a compatible external provider and may require paid credits. Keep API keys server-side for production.</p></aside>
 <section class="center"><div style="display:flex;justify-content:space-between"><div><div class="heading" style="margin:0">◉ &nbsp; PREVIEW MONITOR</div><span class="muted">Live video preview</span></div><select id="ratio"><option value="16/9">16:9</option><option value="9/16">9:16</option><option value="1/1">1:1</option><option value="4/3">4:3</option></select></div><div class="stage"><div class="stagein" id="stage"><div id="empty">▶<br><b>Your story starts here</b><br><span class="muted">Import media to begin</span></div><video id="video" hidden playsinline></video><img id="image" hidden><div id="overlay" class="overlay"></div></div></div><div class="actions" style="justify-content:center"><span id="clock" class="muted">00:00</span><button id="back">↶ 5s</button><button id="play" class="primary">▶ Play</button><button id="forward">5s ↷</button><span id="total" class="muted">00:00</span></div></section>
